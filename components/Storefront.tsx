@@ -164,7 +164,7 @@ export default function Storefront({ products, galleryImages = [], mpesaMode, se
       {variant === "menu" ? <section className="menu-page-intro"><p className="eyebrow">A little something for everyone</p><h1>Our menu</h1><p>Freshly prepared bakes and generous Kenyan favourites. Choose your favourites and add them to your basket.</p></section> : <section className="hero" id="home">
         <div className="hero-copy">
           <div className="hero-food-rotation" aria-hidden="true">
-            {["/images/products/assorted-donuts.jpg", "/images/catering/samosa-platter.jpg", "/images/products/chocolate-cream-cake.jpg"].map((src, index) => <span className="hero-food-frame" key={src} style={{ "--photo-index": index } as React.CSSProperties}><Image src={src} alt="" fill sizes="90px" /></span>)}
+            {["/images/products/assorted-donuts.jpg", "/images/catering/samosa-platter.jpg", "/images/products/chocolate-cream-cake.jpg"].map((src, index) => <span className="hero-food-frame" key={src} style={{ "--photo-index": index } as React.CSSProperties}><Image src={src} alt="" fill sizes="104px" quality={90} /></span>)}
           </div>
           <p className="eyebrow">{settings.heroEyebrow}</p>
           <h1>{firstTitleLine}{secondTitleLine && <><br /><em>{secondTitleLine}</em></>}</h1>
