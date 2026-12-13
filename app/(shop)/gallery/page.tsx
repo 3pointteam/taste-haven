@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import StoreHeader from "@/components/StoreHeader";
+import { DEFAULT_GALLERY_IMAGES } from "@/lib/gallery";
 import { prisma } from "@/lib/prisma";
 
 export const metadata: Metadata = {
@@ -12,7 +13,8 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function GalleryPage() {
-  const images = await prisma.galleryImage.findMany({ where: { isVisible: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] });
+  const savedImages = await prisma.galleryImage.findMany({ where: { isVisible: true }, orderBy: [{ sortOrder: "asc" }, { createdAt: "desc" }] });
+  const images = savedImages.length ? savedImages : DEFAULT_GALLERY_IMAGES;
   return (
     <main className="storefront public-page">
       <div className="announcement">Nairobi-made · Freshly prepared · Ready to share</div>

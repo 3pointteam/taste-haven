@@ -3,8 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, BadgeCheck, Check, ChefHat, Minus, Plus, ShieldCheck, ShoppingBag, Trash2, Truck, UtensilsCrossed, X } from "lucide-react";
+import { ArrowRight, BadgeCheck, Check, ChefHat, Mail, MapPin, Minus, Phone, Plus, ShieldCheck, ShoppingBag, Trash2, Truck, UtensilsCrossed, X } from "lucide-react";
 import StoreHeader from "@/components/StoreHeader";
+import type { StoreGalleryImage } from "@/lib/gallery";
 import { DEFAULT_SITE_SETTINGS, type PublicSiteSettings } from "@/lib/site-settings";
 
 export type StoreProduct = {
@@ -19,7 +20,7 @@ export type StoreProduct = {
 type CheckoutState = "idle" | "submitting" | "awaiting" | "paid" | "failed" | "timeout";
 const kes = (value: number) => `KES ${value.toLocaleString("en-KE")}`;
 
-export default function Storefront({ products, mpesaMode, settings = DEFAULT_SITE_SETTINGS, variant = "home" }: { products: StoreProduct[]; mpesaMode: "sandbox" | "production"; settings?: PublicSiteSettings; variant?: "home" | "menu" }) {
+export default function Storefront({ products, galleryImages = [], mpesaMode, settings = DEFAULT_SITE_SETTINGS, variant = "home" }: { products: StoreProduct[]; galleryImages?: StoreGalleryImage[]; mpesaMode: "sandbox" | "production"; settings?: PublicSiteSettings; variant?: "home" | "menu" }) {
   const categories = ["All", ...Array.from(new Set(products.map((product) => product.category)))];
   const [category, setCategory] = useState("All");
   const [cart, setCart] = useState<Record<string, number>>({});
@@ -192,12 +193,28 @@ export default function Storefront({ products, mpesaMode, settings = DEFAULT_SIT
         </div>
       </section>
 
+      {variant === "home" && <section className="content-section home-gallery-section" id="gallery">
+        <header className="section-heading"><div><p className="eyebrow">From our kitchen and catering tables</p><h2>A taste of Taste Haven.</h2></div><p>Food made to look as good as it tastes, and celebrations made easier to share.</p></header>
+        {galleryImages.length > 0 ? <div className="public-gallery-grid">{galleryImages.map((image) => <figure className="public-gallery-card" key={image.id}><div className="public-gallery-photo"><Image src={image.imageUrl} alt={image.altText} fill sizes="(max-width:640px) 48vw, (max-width:1000px) 45vw, 30vw" /></div>{image.caption && <figcaption>{image.caption}</figcaption>}</figure>)}</div> : <div className="empty-products"><p>We’re preparing the gallery. Please check back soon.</p></div>}
+        <div className="public-page-actions"><Link className="button-outline" href="/gallery">View the full gallery</Link></div>
+      </section>}
+
       {variant === "home" && <section className="content-section story-section" id="story">
         <div className="story-copy"><p className="eyebrow">The Taste Haven difference</p><h2>{settings.aboutHeading}</h2><p>{settings.aboutDescription}</p><div className="story-points">{aboutHighlights.map((item) => <div className="story-point" key={item}><BadgeCheck size={19} /> {item}</div>)}</div></div>
         <div className="brand-card-image"><Image src={settings.aboutImageUrl} alt="Taste Haven food and catering" fill sizes="(max-width:640px) 100vw, 48vw" /></div>
       </section>}
 
       {variant === "home" && <section className="content-section catering-section" id="catering"><div className="catering-copy"><p className="eyebrow">For the moments that matter</p><h2>{settings.cateringHeading}</h2><p>{settings.cateringDescription}</p><button className="button-primary" type="button" onClick={() => window.dispatchEvent(new CustomEvent("tastehaven:open-inquiry", { detail: { message: "Hello Taste Haven, I’d like to ask about catering for an event." } }))}>Ask about catering <ArrowRight size={16} /></button></div><div className="catering-photo"><Image src={settings.cateringImageUrl} alt="Taste Haven catering service" fill sizes="(max-width:640px) 100vw, 40vw" /></div></section>}
+
+      {variant === "home" && <section className="content-section home-contact-section" id="contact-info">
+        <header className="section-heading"><div><p className="eyebrow">Come say hello</p><h2>Find us in Dagoretti.</h2></div><p>We’d love to help with your next order, celebration, or gathering.</p></header>
+        <div className="contact-details-grid">
+          <a href={`tel:+${settings.whatsapp.replace(/\D/g, "")}`}><Phone size={20} /><span><small>Call us</small><strong>{settings.whatsapp}</strong></span></a>
+          <a href={`mailto:${settings.email}`}><Mail size={20} /><span><small>Email us</small><strong>{settings.email}</strong></span></a>
+          <a href={`https://maps.google.com/maps?q=${encodeURIComponent(settings.mapLocation)}`} target="_blank" rel="noreferrer"><MapPin size={20} /><span><small>Find us</small><strong>{settings.address}</strong></span></a>
+        </div>
+        <div className="public-page-actions"><Link className="button-primary" href="/contact">Contact details <ArrowRight size={16} /></Link><Link className="button-outline" href="/gallery">More from our kitchen</Link></div>
+      </section>}
 
 
       {cartOpen && <><button className="cart-backdrop" onClick={closeCart} aria-label="Close basket" /><aside className="cart-panel" role="dialog" aria-modal="true" aria-labelledby="cart-title">
