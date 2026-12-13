@@ -20,33 +20,22 @@ export default function ThemeSelector() {
     document.documentElement.dataset.theme = initial;
   }, []);
 
-  function selectTheme(nextTheme: Theme) {
+  function toggleTheme() {
+    const nextTheme = theme === "dark" ? "light" : "dark";
     setTheme(nextTheme);
     document.documentElement.dataset.theme = nextTheme;
     window.localStorage.setItem("tastehaven-theme", nextTheme);
   }
 
   return (
-    <div className="theme-selector" role="group" aria-label="Theme">
+    <div className="theme-selector">
       <button
         type="button"
-        className={theme === "light" ? "active" : ""}
-        onClick={() => selectTheme("light")}
-        aria-label="Use light mode"
-        aria-pressed={theme === "light"}
-        title="Light mode"
+        onClick={toggleTheme}
+        aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+        title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
       >
-        <Sun size={16} />
-      </button>
-      <button
-        type="button"
-        className={theme === "dark" ? "active" : ""}
-        onClick={() => selectTheme("dark")}
-        aria-label="Use dark mode"
-        aria-pressed={theme === "dark"}
-        title="Dark mode"
-      >
-        <Moon size={16} />
+        {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
       </button>
     </div>
   );
