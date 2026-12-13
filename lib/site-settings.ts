@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 export const DEFAULT_SITE_SETTINGS = {
   whatsapp: "254708463334",
   email: "duncanmukidanyi@gmail.com",
-  address: "P.O. Box 00100, Nairobi",
+  address: "Riruta Satellite, Dagoretti, Nairobi, Kenya",
   instagram: null,
   facebook: null,
   tiktok: null,
@@ -19,7 +19,7 @@ export const DEFAULT_SITE_SETTINGS = {
   cateringDescription: "Weddings, anniversaries, luncheons, birthdays, social events and meetings: tell us what you’re planning and we’ll help make the table feel welcoming.",
   cateringImageUrl: "/images/brand/card-contact.jpg",
   whatsappMessage: "Hello Taste Haven, I’d like to ask about your menu.",
-  mapLocation: "Nairobi, Kenya",
+  mapLocation: "Riruta Satellite, Dagoretti, Nairobi, Kenya",
 };
 
 export type PublicSiteSettings = {

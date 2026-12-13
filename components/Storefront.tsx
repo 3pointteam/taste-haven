@@ -172,6 +172,17 @@ export default function Storefront({ products, mpesaMode, settings = DEFAULT_SIT
 
       {variant === "home" && <div className="service-ribbon"><div><ChefHat size={17} /> Fresh from the kitchen</div><div><UtensilsCrossed size={17} /> Bakes & Kenyan favourites</div><div><Truck size={17} /> Catering for every gathering</div><div><ShieldCheck size={17} /> Simple M-Pesa checkout</div></div>}
 
+      {variant === "home" && <section className="welcome-intro content-section" id="about">
+        <div className="welcome-intro-heading"><p className="eyebrow">A warm welcome</p><h2>Made with Passion</h2></div>
+        <div className="welcome-intro-copy">
+          <p>Welcome to Taste Haven Bites &amp; Food, where every bite brings happiness and every meal is prepared with love!</p>
+          <p>We are delighted to have you here. Whether you&apos;re looking for delicious snacks, freshly prepared bites, sweet treats, or satisfying meals, we&apos;ve got something special waiting for you.</p>
+          <p>At Taste Haven Bites &amp; Food, we believe great food brings people together. Our commitment is to serve you fresh, tasty, quality food with excellent service and a touch of passion in everything we do.</p>
+          <p>Explore our menu, discover your favourites, and let us take care of your cravings.</p>
+          <p>Thank you for choosing Taste Haven Bites &amp; Food.</p>
+        </div>
+      </section>}
+
       <section className="content-section" id="menu">
         <div className="section-heading"><div><p className="eyebrow">A little something for everyone</p><h2>Find your new favourite.</h2></div><p>Small-batch bakes, joyful treats and food made to bring people together. Choose a bite and add it to your basket.</p></div>
         <div className="category-tabs" role="group" aria-label="Filter menu by category">{categories.map((item) => <button key={item} className="category-tab" aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>

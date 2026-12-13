@@ -55,7 +55,7 @@ model SiteSetting {
   id                 String  @id @default("singleton")
   whatsapp           String  @default("254708463334")
   email              String  @default("duncanmukidanyi@gmail.com")
-  address            String  @default("P.O. Box 00100, Nairobi")
+  address            String  @default("Riruta Satellite, Dagoretti, Nairobi, Kenya")
   instagram          String?
   facebook           String?
   tiktok             String?
@@ -71,7 +71,7 @@ model SiteSetting {
   cateringDescription String @default("Weddings, anniversaries, luncheons, birthdays, social events and meetings: tell us what you’re planning and we’ll help make the table feel welcoming.")
   cateringImageUrl   String  @default("/images/brand/card-contact.jpg")
   whatsappMessage    String  @default("Hello Taste Haven, I’d like to ask about your menu.")
-  mapLocation        String  @default("Nairobi, Kenya")
+  mapLocation        String  @default("Riruta Satellite, Dagoretti, Nairobi, Kenya")
   galleryImages      GalleryImage[]
 }
 
