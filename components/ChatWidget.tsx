@@ -1,4 +1,5 @@
 "use client";
+import { Mail } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const METHODS = [["WHATSAPP", "WhatsApp"], ["CALL", "Call"], ["SMS", "SMS"]] as const;
@@ -52,8 +53,8 @@ export default function ChatWidget() {
 
   return (
     <>
-      <button onClick={() => (open ? close() : setOpen(true))} className="chat-toggle" aria-expanded={open} aria-controls="customer-message-panel">
-        <span aria-hidden="true">✉</span> Ask us
+      <button onClick={() => (open ? close() : setOpen(true))} className="chat-toggle" aria-label="Send us a message" aria-expanded={open} aria-controls="customer-message-panel" title="Send a message">
+        <Mail size={21} aria-hidden="true" />
       </button>
       {open && (
         <section className="chat-panel" id="customer-message-panel" aria-label="Send a message to Taste Haven">

@@ -40,8 +40,11 @@ function safeSocialUrl(value: unknown): string | null | undefined {
   const trimmed = value.trim();
   if (!trimmed) return null;
   try {
-    const url = new URL(trimmed);
-    return url.protocol === "https:" ? url.toString() : undefined;
+    const withProtocol = /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+    const url = new URL(withProtocol);
+    if (url.protocol !== "http:" && url.protocol !== "https:") return undefined;
+    url.protocol = "https:";
+    return url.toString();
   } catch {
     return undefined;
   }
