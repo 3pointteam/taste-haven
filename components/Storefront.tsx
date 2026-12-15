@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowRight, BadgeCheck, Check, ChefHat, Mail, MapPin, Minus, Phone, Plus, ShieldCheck, ShoppingBag, Trash2, Truck, UtensilsCrossed, X } from "lucide-react";
 import StoreHeader from "@/components/StoreHeader";
+import SocialLinks from "@/components/SocialLinks";
 import type { StoreGalleryImage } from "@/lib/gallery";
 import { DEFAULT_SITE_SETTINGS, type PublicSiteSettings } from "@/lib/site-settings";
 
@@ -216,6 +217,7 @@ export default function Storefront({ products, galleryImages = [], mpesaMode, se
           <a href={`mailto:${settings.email}`}><Mail size={20} /><span><small>Email us</small><strong>{settings.email}</strong></span></a>
           <a href={`https://maps.google.com/maps?q=${encodeURIComponent(settings.mapLocation)}`} target="_blank" rel="noreferrer"><MapPin size={20} /><span><small>Find us</small><strong>{settings.address}</strong></span></a>
         </div>
+        <SocialLinks instagram={settings.instagram} facebook={settings.facebook} tiktok={settings.tiktok} className="contact-socials" />
         <div className="public-page-actions"><Link className="button-primary" href="/contact">Contact details <ArrowRight size={16} /></Link><Link className="button-outline" href="/gallery">More from our kitchen</Link></div>
       </section>}
 

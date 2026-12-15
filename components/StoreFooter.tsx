@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Facebook, Instagram, Mail, MapPin, Music2, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
+import SocialLinks from "@/components/SocialLinks";
 
 type StoreFooterProps = {
   whatsapp: string;
@@ -25,11 +26,7 @@ export default function StoreFooter({ whatsapp, email, mapLocation, instagram, f
       <a href={`mailto:${email}`}><Mail size={15} /><span>{email}</span></a>
       <span className="footer-location"><MapPin size={15} /><span>{mapLocation}</span></span>
       <nav aria-label="Footer navigation"><Link href="/terms">Terms & Conditions</Link><Link href="/privacy">Privacy Policy</Link></nav>
-      <div className="footer-socials" aria-label="Social media">
-        {instagram && <a href={instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={16} /></a>}
-        {facebook && <a href={facebook} target="_blank" rel="noreferrer" aria-label="Facebook"><Facebook size={16} /></a>}
-        {tiktok && <a href={tiktok} target="_blank" rel="noreferrer" aria-label="TikTok"><Music2 size={16} /></a>}
-      </div>
+      <SocialLinks instagram={instagram} facebook={facebook} tiktok={tiktok} className="footer-socials" />
     </footer>
   );
 }

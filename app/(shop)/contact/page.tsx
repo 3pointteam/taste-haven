@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Mail, MapPin, Phone } from "lucide-react";
 import StoreHeader from "@/components/StoreHeader";
 import EnquiryButton from "@/components/EnquiryButton";
+import SocialLinks from "@/components/SocialLinks";
 import { getPublicSiteSettings } from "@/lib/site-settings";
 
 export const metadata: Metadata = {
@@ -26,6 +27,7 @@ export default async function ContactPage() {
           <a href={`mailto:${settings.email}`}><Mail size={20} /><span><small>Email us</small><strong>{settings.email}</strong></span></a>
           <div><MapPin size={20} /><span><small>Find us</small><strong>{settings.address}</strong></span></div>
         </div>
+        <SocialLinks instagram={settings.instagram} facebook={settings.facebook} tiktok={settings.tiktok} className="contact-socials" />
         <div className="contact-actions"><EnquiryButton message="Hello Taste Haven, I have a question about your menu or catering.">Send an enquiry</EnquiryButton><a className="button-outline" href={`https://wa.me/${digits}?text=${encodeURIComponent(settings.whatsappMessage)}`} target="_blank" rel="noreferrer">Message us on WhatsApp</a></div>
         <div className="map-frame"><iframe title={`Map showing ${settings.mapLocation}`} src={`https://maps.google.com/maps?q=${mapQuery}&output=embed`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" /></div>
       </section>
