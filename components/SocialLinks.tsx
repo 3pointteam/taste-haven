@@ -27,12 +27,10 @@ export default function SocialLinks({ instagram, facebook, tiktok, className = "
   className?: string;
 }) {
   const links = [
-    { label: "Instagram", value: socialHref(instagram), icon: Instagram },
-    { label: "Facebook", value: socialHref(facebook), icon: Facebook },
-    { label: "TikTok", value: socialHref(tiktok), icon: Music2 },
-  ].filter((link) => link.value);
-
-  if (links.length === 0) return null;
+    { label: "Instagram", value: socialHref(instagram) ?? "https://www.instagram.com/", icon: Instagram },
+    { label: "Facebook", value: socialHref(facebook) ?? "https://www.facebook.com/", icon: Facebook },
+    { label: "TikTok", value: socialHref(tiktok) ?? "https://www.tiktok.com/", icon: Music2 },
+  ];
 
   return (
     <nav className={`social-links ${className}`.trim()} aria-label="Taste Haven social media">
