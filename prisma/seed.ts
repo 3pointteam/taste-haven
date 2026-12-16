@@ -104,6 +104,51 @@ const products = [
   }
 ];
 
+const newProducts = [
+  {
+    name: "Coconut Tres Leches Cake (slice)",
+    description: "Soft sponge soaked in three milks and topped with shredded coconut.",
+    price: 350,
+    imageUrl: "/images/products/coconut-tres-leches-cake.webp",
+    category: "Cakes"
+  },
+  {
+    name: "Chocolate Strawberry Bundt Cake",
+    description: "Rich chocolate bundt cake finished with chocolate drizzle and strawberries.",
+    price: 2800,
+    imageUrl: "/images/products/chocolate-strawberry-bundt-cake.webp",
+    category: "Cakes"
+  },
+  {
+    name: "Mango Celebration Cake",
+    description: "Crumb-coated celebration cake topped with fresh mango and delicate flowers.",
+    price: 3200,
+    imageUrl: "/images/products/mango-celebration-cake.webp",
+    category: "Cakes"
+  },
+  {
+    name: "Mango Cream Layer Cake",
+    description: "Vanilla sponge layered with cream and mango, finished with fresh mango pieces.",
+    price: 3000,
+    imageUrl: "/images/products/mango-cream-layer-cake.webp",
+    category: "Cakes"
+  },
+  {
+    name: "Berry Pancake Stack",
+    description: "Fluffy pancakes topped with syrup, raspberries and blueberries.",
+    price: 550,
+    imageUrl: "/images/products/berry-pancake-stack.webp",
+    category: "Breakfast"
+  },
+  {
+    name: "Strawberry Chocolate Cake (slice)",
+    description: "Dark chocolate cake layered with strawberry cream and fresh strawberries.",
+    price: 400,
+    imageUrl: "/images/products/strawberry-chocolate-layer-cake.webp",
+    category: "Cakes"
+  }
+];
+
 const galleryImages = [
   { imageUrl: "/images/brand/card-menu.jpg", altText: "Taste Haven catering menu card", caption: "A table for every gathering" },
   { imageUrl: "/images/brand/card-contact.jpg", altText: "Taste Haven catering contact card with a buffet", caption: "Catering across Nairobi" },
@@ -126,7 +171,17 @@ async function main() {
   if ((await prisma.galleryImage.count()) === 0) {
     await prisma.galleryImage.createMany({ data: galleryImages.map((image, sortOrder) => ({ ...image, sortOrder, siteSettingId: "singleton" })) });
   }
-  if ((await prisma.product.count()) === 0) await prisma.product.createMany({ data: products });
-  console.log("Seeded admin:", email, ",", products.length, "products, and", galleryImages.length, "gallery images");
+  if ((await prisma.product.count()) === 0) {
+    await prisma.product.createMany({ data: [...products, ...newProducts] });
+  } else {
+    const existingProducts = await prisma.product.findMany({
+      where: { name: { in: newProducts.map((product) => product.name) } },
+      select: { name: true },
+    });
+    const existingNames = new Set(existingProducts.map((product) => product.name));
+    const missingProducts = newProducts.filter((product) => !existingNames.has(product.name));
+    if (missingProducts.length) await prisma.product.createMany({ data: missingProducts });
+  }
+  console.log("Seeded admin:", email, ",", await prisma.product.count(), "products, and", galleryImages.length, "gallery images");
 }
 main().finally(() => prisma.$disconnect());
