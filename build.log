@@ -1,0 +1,9 @@
+
+> build
+> prisma generate && next build
+
+Prisma schema loaded from prisma\schema.prisma
+Error: 
+EPERM: operation not permitted, rename 'C:\Users\Khalyne\Downloads\taste-haven\node_modules\.prisma\client\query_engine-windows.dll.node.tmp17484' -> 'C:\Users\Khalyne\Downloads\taste-haven\node_modules\.prisma\client\query_engine-windows.dll.node'
+
+
