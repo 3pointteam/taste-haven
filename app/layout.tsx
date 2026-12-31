@@ -7,7 +7,7 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 // Favicon comes from app/icon.png, app/apple-icon.png and app/favicon.ico automatically.
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXTAUTH_URL?.trim() || "https://taste-haven-kappa.vercel.app"),
+  metadataBase: new URL(process.env.NEXTAUTH_URL?.trim() || "https://tastehaven.co.ke"),
   title: {
     default: "Taste Haven | Bites & Food",
     template: "%s | Taste Haven",

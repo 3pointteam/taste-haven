@@ -20,7 +20,7 @@ export default function StoreHeader({ itemCount = 0, onOpenBasket }: { itemCount
       return;
     }
 
-    const sectionIds = ["about", "menu", "gallery", "story", "catering", "contact-info"];
+    const sectionIds = ["home", "menu", "about", "catering"];
     let animationFrame = 0;
     const updateActiveSection = () => {
       animationFrame = 0;
@@ -61,16 +61,17 @@ export default function StoreHeader({ itemCount = 0, onOpenBasket }: { itemCount
           <Image className="store-logo store-logo-light" src="/logo-light.png" alt="" width={1600} height={600} />
         </Link>
         <nav className={`store-nav${menuOpen ? " is-open" : ""}`} id="store-navigation" aria-label="Main navigation">
-          <Link href="/#about" aria-current={currentDestination("/about", "about")} onClick={() => setMenuOpen(false)}>About</Link>
+          <Link href="/#home" aria-current={currentDestination(null, "home")} onClick={() => setMenuOpen(false)}>Home</Link>
           <Link href="/#menu" aria-current={currentDestination("/menu", "menu")} onClick={() => setMenuOpen(false)}>Menu</Link>
-          <Link href="/#gallery" aria-current={currentDestination("/gallery", "gallery")} onClick={() => setMenuOpen(false)}>Gallery</Link>
+          <Link href="/#about" aria-current={currentDestination("/about", "about")} onClick={() => setMenuOpen(false)}>About us</Link>
+          <Link href="/contact" aria-current={currentDestination("/contact")} onClick={() => setMenuOpen(false)}>Reserve A Table</Link>
           <Link href="/#catering" aria-current={currentDestination(null, "catering")} onClick={() => setMenuOpen(false)}>Catering</Link>
-          <Link href="/#story" aria-current={currentDestination(null, "story")} onClick={() => setMenuOpen(false)}>Our Promise</Link>
-          <Link href="/#contact-info" aria-current={currentDestination("/contact", "contact-info")} onClick={() => setMenuOpen(false)}>Contact</Link>
+          <Link className="mobile-admin-link" href="/admin/login" prefetch={false} onClick={() => setMenuOpen(false)}>Admin</Link>
         </nav>
         {menuOpen && <button className="mobile-nav-backdrop" onClick={() => setMenuOpen(false)} aria-label="Close navigation" />}
         <div className="header-actions">
           <ThemeSelector />
+          <Link className="admin-header-link" href="/admin/login" prefetch={false}>Admin</Link>
           {onOpenBasket ? (
             <button className="bag-button" onClick={onOpenBasket} aria-label={`Open basket with ${itemCount} items`}>
               <ShoppingBag size={17} /><span>Basket</span><span className="bag-count">{itemCount}</span>
