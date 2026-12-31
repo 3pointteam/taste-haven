@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { prisma } from "@/lib/prisma";
-import Storefront, { type StoreProduct } from "@/components/Storefront";
+import Storefront from "@/components/Storefront";
 import { getPublicSiteSettings } from "@/lib/site-settings";
+import { getPublicProducts } from "@/lib/storefront-data";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
@@ -10,14 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default async function MenuPage() {
-  const [products, settings] = await Promise.all([
-    prisma.product.findMany({
-      where: { isAvailable: true },
-      orderBy: { createdAt: "asc" },
-      select: { id: true, name: true, description: true, price: true, imageUrl: true, category: true },
-    }),
-    getPublicSiteSettings(),
-  ]);
+  const [products, settings] = await Promise.all([getPublicProducts(), getPublicSiteSettings()]);
   const mpesaMode = process.env.MPESA_ENVIRONMENT?.trim().toLowerCase() === "production" ? "production" : "sandbox";
-  return <Storefront products={products as StoreProduct[]} mpesaMode={mpesaMode} settings={settings} variant="menu" />;
+  return <Storefront products={products} mpesaMode={mpesaMode} settings={settings} variant="menu" />;
 }

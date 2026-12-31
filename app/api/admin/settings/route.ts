@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { revalidateTag } from "next/cache";
+import { PUBLIC_SITE_SETTINGS_TAG } from "@/lib/site-settings";
 import { normalizeWhatsAppPhone } from "@/lib/whatsapp";
 
 const textLimits: Record<string, number> = {
@@ -88,5 +90,6 @@ export async function PATCH(req: Request) {
   if (Object.keys(data).length === 0) return NextResponse.json({ error: "No settings to save." }, { status: 400 });
 
   const settings = await prisma.siteSetting.upsert({ where: { id: "singleton" }, update: data, create: { id: "singleton", ...data } });
+  revalidateTag(PUBLIC_SITE_SETTINGS_TAG);
   return NextResponse.json(settings);
 }

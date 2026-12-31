@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
+import { revalidateTag } from "next/cache";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { PUBLIC_PRODUCTS_TAG } from "@/lib/storefront-data";
 
 function validImageUrl(value: unknown): value is string {
   if (typeof value !== "string" || value.length > 1000) return false;
@@ -32,7 +34,9 @@ export async function POST(req: Request) {
   if (!(await getServerSession(authOptions))) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   const product = parseProduct(await req.json().catch(() => null));
   if (!product) return NextResponse.json({ error: "Check the product name, category, price, and image URL." }, { status: 400 });
-  return NextResponse.json(await prisma.product.create({ data: product }), { status: 201 });
+  const created = await prisma.product.create({ data: product });
+  revalidateTag(PUBLIC_PRODUCTS_TAG);
+  return NextResponse.json(created, { status: 201 });
 }
 
 export async function PATCH(req: Request) {
@@ -41,5 +45,7 @@ export async function PATCH(req: Request) {
   if (typeof body?.id !== "string") return NextResponse.json({ error: "Product id is required." }, { status: 400 });
   const product = parseProduct(body);
   if (!product) return NextResponse.json({ error: "Check the product name, category, price, and image URL." }, { status: 400 });
-  return NextResponse.json(await prisma.product.update({ where: { id: body.id }, data: product }));
+  const updated = await prisma.product.update({ where: { id: body.id }, data: product });
+  revalidateTag(PUBLIC_PRODUCTS_TAG);
+  return NextResponse.json(updated);
 }

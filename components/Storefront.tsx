@@ -7,7 +7,8 @@ import { ArrowRight, BadgeCheck, Check, ChefHat, Mail, MapPin, Minus, Phone, Plu
 import StoreHeader from "@/components/StoreHeader";
 import SocialLinks from "@/components/SocialLinks";
 import type { StoreGalleryImage } from "@/lib/gallery";
-import { DEFAULT_SITE_SETTINGS, type PublicSiteSettings } from "@/lib/site-settings";
+import { DEFAULT_SITE_SETTINGS } from "@/lib/default-site-settings";
+import type { PublicSiteSettings } from "@/lib/site-settings";
 
 export type StoreProduct = {
   id: string;
@@ -165,7 +166,7 @@ export default function Storefront({ products, galleryImages = [], mpesaMode, se
       {variant === "menu" ? <section className="menu-page-intro"><p className="eyebrow">A little something for everyone</p><h1>Our menu</h1><p>Freshly prepared bakes and generous Kenyan favourites. Choose your favourites and add them to your basket.</p></section> : <section className="hero" id="home">
         <div className="hero-copy">
           <div className="hero-food-rotation" aria-hidden="true">
-            {["/images/products/assorted-donuts.jpg", "/images/catering/samosa-platter.jpg", "/images/products/chocolate-cream-cake.jpg", "/images/brand/kitchen-interior.webp"].map((src, index) => <span className="hero-food-frame" key={src} style={{ "--photo-index": index } as React.CSSProperties}><Image src={src} alt="" fill sizes="104px" quality={80} /></span>)}
+            {["/images/products/assorted-donuts.jpg", "/images/catering/samosa-platter.jpg", "/images/products/chocolate-cream-cake.jpg", "/images/brand/kitchen-interior.webp"].map((src, index) => <span className="hero-food-frame" key={src} style={{ "--photo-index": index } as React.CSSProperties}><Image src={src} alt="" fill sizes="(max-width: 640px) 96px, 128px" quality={80} /></span>)}
           </div>
           <p className="eyebrow">{settings.heroEyebrow}</p>
           <h1>{firstTitleLine}{secondTitleLine && <><br /><em>{secondTitleLine}</em></>}</h1>

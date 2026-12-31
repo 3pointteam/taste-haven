@@ -1,7 +1,9 @@
 import { NextResponse } from "next/server";
 import { getServerSession } from "next-auth";
+import { revalidateTag } from "next/cache";
 import { authOptions } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { PUBLIC_GALLERY_TAG } from "@/lib/storefront-data";
 
 function validImageUrl(value: unknown): value is string {
   if (typeof value !== "string" || value.length > 1000) return false;
@@ -30,6 +32,7 @@ export async function POST(req: Request) {
   }
   await prisma.siteSetting.upsert({ where: { id: "singleton" }, update: {}, create: {} });
   const item = await prisma.galleryImage.create({ data: { imageUrl, altText, caption: caption || null, siteSettingId: "singleton" } });
+  revalidateTag(PUBLIC_GALLERY_TAG);
   return NextResponse.json(item, { status: 201 });
 }
 
@@ -56,7 +59,9 @@ export async function PATCH(req: Request) {
     data.sortOrder = body.sortOrder;
   }
   if (Object.keys(data).length === 0) return NextResponse.json({ error: "No gallery changes provided." }, { status: 400 });
-  return NextResponse.json(await prisma.galleryImage.update({ where: { id: body.id }, data }));
+  const updated = await prisma.galleryImage.update({ where: { id: body.id }, data });
+  revalidateTag(PUBLIC_GALLERY_TAG);
+  return NextResponse.json(updated);
 }
 
 export async function DELETE(req: Request) {
@@ -64,5 +69,6 @@ export async function DELETE(req: Request) {
   const body = await req.json().catch(() => null);
   if (typeof body?.id !== "string") return NextResponse.json({ error: "Gallery item id is required." }, { status: 400 });
   await prisma.galleryImage.delete({ where: { id: body.id } });
+  revalidateTag(PUBLIC_GALLERY_TAG);
   return NextResponse.json({ ok: true });
 }
