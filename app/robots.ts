@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function robots(): MetadataRoute.Robots {
-  const baseUrl = process.env.NEXTAUTH_URL?.trim() || "https://taste-haven-kappa.vercel.app";
   return {
     rules: [
       {
@@ -10,6 +10,6 @@ export default function robots(): MetadataRoute.Robots {
         disallow: ["/admin/", "/api/"],
       },
     ],
-    sitemap: `${baseUrl.replace(/\/+$/, "")}/sitemap.xml`,
+    sitemap: new URL("/sitemap.xml", getSiteUrl()).toString(),
   };
 }

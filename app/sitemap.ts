@@ -1,7 +1,8 @@
 import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/lib/site-url";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = (process.env.NEXTAUTH_URL?.trim() || "https://taste-haven-kappa.vercel.app").replace(/\/+$/, "");
+  const baseUrl = getSiteUrl().origin;
 
   return [
     { url: baseUrl, changeFrequency: "weekly", priority: 1 },

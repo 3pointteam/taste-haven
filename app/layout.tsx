@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Inter } from "next/font/google";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif" });
@@ -7,7 +8,7 @@ const sans = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 // Favicon comes from app/icon.png, app/apple-icon.png and app/favicon.ico automatically.
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXTAUTH_URL?.trim() || "https://tastehaven.co.ke"),
+  metadataBase: getSiteUrl(),
   title: {
     default: "Taste Haven | Bites & Food",
     template: "%s | Taste Haven",
