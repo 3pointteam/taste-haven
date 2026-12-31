@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { resolveSiteUrl } from "./site-url";
+import { resolveAuthUrl, resolveSiteUrl } from "./site-url";
 
 describe("resolveSiteUrl", () => {
   it("uses the public site URL when it is a valid absolute HTTP URL", () => {
@@ -18,5 +18,10 @@ describe("resolveSiteUrl", () => {
   it("rejects non-HTTP protocols and credential-bearing URLs", () => {
     expect(resolveSiteUrl("javascript:alert(1)", undefined).href).toBe("https://www.tastehavenbites.co.ke/");
     expect(resolveSiteUrl("https://user:pass@example.com", undefined).href).toBe("https://www.tastehavenbites.co.ke/");
+  });
+
+  it("uses the auth URL as the preferred authentication origin", () => {
+    expect(resolveAuthUrl("https://auth.example", "https://public.example").origin).toBe("https://auth.example");
+    expect(resolveAuthUrl("NEXT_PUBLIC_SITE_URL", "https://public.example").origin).toBe("https://public.example");
   });
 });

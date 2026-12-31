@@ -16,6 +16,14 @@ export function resolveSiteUrl(publicSiteUrl?: string, authUrl?: string): URL {
   return parseSiteUrl(publicSiteUrl) ?? parseSiteUrl(authUrl) ?? new URL(DEFAULT_SITE_URL);
 }
 
+export function resolveAuthUrl(authUrl?: string, publicSiteUrl?: string): URL {
+  return resolveSiteUrl(authUrl, publicSiteUrl);
+}
+
 export function getSiteUrl(): URL {
   return resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL, process.env.NEXTAUTH_URL);
+}
+
+export function getAuthUrl(): URL {
+  return resolveAuthUrl(process.env.NEXTAUTH_URL, process.env.NEXT_PUBLIC_SITE_URL);
 }

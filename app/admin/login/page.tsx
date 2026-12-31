@@ -12,10 +12,29 @@ export default function Login() {
   const [busy, setBusy] = useState(false);
 
   async function submit() {
-    setBusy(true); setError("");
-    const res = await signIn("credentials", { email, password, redirect: false });
-    if (res?.ok) window.location.href = "/admin";
-    else { setError("Wrong email or password."); setBusy(false); }
+    setBusy(true);
+    setError("");
+    try {
+      const result = await signIn("credentials", {
+        email: email.trim(),
+        password,
+        callbackUrl: "/admin",
+        redirect: false,
+      });
+      if (result?.ok && !result.error) {
+        window.location.assign(result.url ?? "/admin");
+        return;
+      }
+      setError(
+        result?.error === "CredentialsSignin"
+          ? "Sign-in failed. Check your email and password; repeated attempts may be temporarily limited."
+          : "Sign-in failed. Please try again; if this continues, contact the site administrator.",
+      );
+    } catch {
+      setError("Could not reach the sign-in service. Your entries are still here; please try again.");
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
@@ -26,7 +45,7 @@ export default function Login() {
         <form onSubmit={(event) => { event.preventDefault(); void submit(); }} className="space-y-4">
           <input name="email" value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="username" placeholder="Email" aria-label="Email" required className="w-full rounded-lg border p-2.5" />
           <div className="relative">
-            <input name="password" value={password} onChange={(e) => setPassword(e.target.value)} type={showPassword ? "text" : "password"} autoComplete="new-password" placeholder="Password" aria-label="Password" required className="w-full rounded-lg border p-2.5 pr-12" />
+            <input name="password" value={password} onChange={(e) => setPassword(e.target.value)} type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Password" aria-label="Password" required className="w-full rounded-lg border p-2.5 pr-12" />
             <button type="button" onClick={() => setShowPassword((visible) => !visible)} aria-label={showPassword ? "Hide password" : "Show password"} aria-pressed={showPassword} className="absolute inset-y-0 right-0 inline-flex items-center px-3 text-stone-600 hover:text-stone-900">
               {showPassword ? <EyeOff size={18} aria-hidden="true" /> : <Eye size={18} aria-hidden="true" />}
             </button>
